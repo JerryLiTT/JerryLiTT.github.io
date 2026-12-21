@@ -1,1 +1,262 @@
-1
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- Basic Page Needs -->
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Jerry Li">
+<meta name="description" content="Jerry Li 的个人主页 —— 华中科技大学集成电路在读，专注 FPGA 边缘视觉、C++/WebAssembly、Android 与效率工具开发。">
+<meta name="theme-color" content="#00A86B">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerry Li | 个人网站</title>
+
+<!-- Google Web Fonts (Rubik，本地化) -->
+<link href="static/css/a9ef8a4b26a24a499c9e7eedb0ec399d.css" rel="stylesheet">
+
+<!-- Stylesheet -->
+<link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="static/css/all.min.css" />
+<link rel="stylesheet" type="text/css" href="static/css/stylesheet.css" />
+<link id="color-switcher" type="text/css" rel="stylesheet" href="static/css/jade.css" />
+<!-- 个人站点定制样式 -->
+<link rel="stylesheet" type="text/css" href="static/css/resume.css" />
+</head>
+
+<body>
+
+<!-- Animsition Preloader -->
+<div class="animsition-preloader">
+	<div><div class="utf-spinner-four"></div></div>
+</div>
+<!-- Animsition Preloader End -->
+
+<!-- Main Wrapper -->
+<div id="main-wrapper">
+
+  <!-- Header -->
+  <header id="header" class="sticky-top-slide">
+    <!-- Navbar -->
+    <nav class="primary-menu navbar navbar-expand-lg navbar-text-light bg-transparent border-bottom-0" aria-label="主导航">
+      <div class="container-fluid position-relative">
+        <div class="col-auto col-lg-3">
+          <!-- Brand -->
+          <a class="logo utf-brand smooth-scroll" href="#home" title="Jerry Li">
+            <span class="utf-brand-mark" aria-hidden="true">JL</span>
+            <span class="utf-brand-text">Jerry Li</span>
+          </a>
+          <!-- Brand End -->
+        </div>
+        <div class="col col-lg-9 navbar-accordion px-0">
+          <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#header-nav" aria-controls="header-nav" aria-expanded="false" aria-label="切换导航菜单"><span></span><span></span><span></span></button>
+          <div id="header-nav" class="collapse navbar-collapse justify-content-center">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link smooth-scroll active" href="#home" data-i18n-zh="主页" data-i18n-en="Home">主页</a></li>
+              <li class="nav-item"><a class="nav-link smooth-scroll" href="#skills" data-i18n-zh="技能" data-i18n-en="Skills">技能</a></li>
+              <li class="nav-item"><a class="nav-link smooth-scroll" href="#timeline" data-i18n-zh="经历" data-i18n-en="Experience">经历</a></li>
+              <li class="nav-item"><a class="nav-link smooth-scroll" href="#projects" data-i18n-zh="项目" data-i18n-en="Projects">项目</a></li>
+              <li class="nav-item"><a class="nav-link smooth-scroll" href="#contact" data-i18n-zh="联系" data-i18n-en="Contact">联系</a></li>
+              <!-- 语言切换（窄屏时显示在菜单里） -->
+              <li class="nav-item utf-lang-item">
+                <div class="utf-lang-switch" role="group" aria-label="Language">
+                  <button type="button" class="utf-lang-btn" data-set-lang="zh">中</button>
+                  <button type="button" class="utf-lang-btn" data-set-lang="en">EN</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- 语言切换（桌面端固定在导航右侧） -->
+          <div class="utf-lang-switch utf-lang-switch--desktop" role="group" aria-label="Language">
+            <button type="button" class="utf-lang-btn" data-set-lang="zh">中</button>
+            <button type="button" class="utf-lang-btn" data-set-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+  </header>
+  <!-- Header End -->
+
+  <!-- Content -->
+  <div id="content" role="main">
+
+    <!-- ================= Hero ================= -->
+    <section id="home">
+      <div class="utf-hero-wrap">
+        <div class="utf-hero-mask opacity-8 bg-dark"></div>
+        <div class="utf-hero-bg parallax" id="heroBackground"></div>
+        <div class="utf-hero-content section d-flex fullscreen">
+          <div class="container my-auto">
+            <div class="row">
+              <div class="col-12 text-center">
+
+                <p class="text-6 font-weight-400 text-white mb-2 mb-md-3">
+                  <span id="heroGreeting">你好，我是</span>
+                </p>
+
+                <div class="typed-strings" id="typedStrings">
+                  <p>Jerry Li</p>
+                </div>
+                <h1 class="text-16 font-weight-800 text-white mb-3 utf-hero-heading">
+                  <span class="typed"></span>
+                </h1>
+
+                <p class="utf-hero-role mb-2" id="heroRole"></p>
+                <p class="utf-hero-location mb-3" id="heroLocation"></p>
+                <p class="utf-hero-summary mb-4" id="heroSummary"></p>
+
+                <div class="utf-hero-buttons">
+                  <a href="#contact" class="btn btn-primary rounded shadow-none smooth-scroll mt-2 mr-2" data-i18n-zh="联系我" data-i18n-en="Contact me">联系我</a>
+                  <a href="https://github.com/JerryLiTT" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded shadow-none mt-2 mr-2" id="heroGithub"><i class="fab fa-github mr-2"></i>GitHub</a>
+                  <a href="#" class="btn btn-outline-primary rounded shadow-none mt-2" id="downloadCV" data-i18n-zh="下载简历" data-i18n-en="Download CV">下载简历</a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <a href="#skills" class="scroll-down-arrow text-white smooth-scroll" aria-label="向下滚动到技能区" data-i18n-aria-label-zh="向下滚动到技能区" data-i18n-aria-label-en="Scroll down to skills"><span class="animated"><i class="fa fa-angle-double-down"></i></span></a>
+        </div>
+      </div>
+      <div class="light_svg" aria-hidden="true">
+        <svg x="0px" y="0px" viewBox="0 186.5 1920 113.5" preserveAspectRatio="none">
+          <polygon points="-30,300 355.167,210.5 1432.5,290 1920,198.5 1920,300"></polygon>
+        </svg>
+      </div>
+    </section>
+    <!-- Hero End -->
+
+    <!-- ================= Skills ================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <!-- Heading -->
+        <div class="position-relative d-flex text-center mb-5 utf-section-heading">
+          <span class="text-24 text-light opacity-4 text-uppercase font-weight-800 w-100 mb-0 utf-heading-watermark" aria-hidden="true" data-i18n-zh="Skills" data-i18n-en="技能">Skills</span>
+          <h2 class="text-9 text-dark font-weight-600 position-absolute w-100 align-self-center line-height-4 mb-0"><span data-i18n-zh="技能" data-i18n-en="Skills">技能</span><span class="heading-separator-line border-bottom border-3 border-primary d-block mx-auto"></span></h2>
+        </div>
+        <!-- Heading End -->
+
+        <!-- 循环轮播：左右按钮控制，按到头无缝循环 -->
+        <div class="utf-skills-carousel" id="skillsCarousel" role="region" aria-roledescription="carousel" aria-label="技能列表" data-i18n-aria-label-zh="技能列表" data-i18n-aria-label-en="Skills carousel">
+          <button type="button" class="utf-skills-nav utf-skills-prev" id="skillsPrev" aria-label="上一个技能分组" data-i18n-aria-label-zh="上一个技能分组" data-i18n-aria-label-en="Previous skill category">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="utf-skills-viewport" id="skillsViewport">
+            <div class="utf-skills-track" id="skillsTrack">
+              <!-- 由 static/js/resume.js 渲染 -->
+            </div>
+          </div>
+          <button type="button" class="utf-skills-nav utf-skills-next" id="skillsNext" aria-label="下一个技能分组" data-i18n-aria-label-zh="下一个技能分组" data-i18n-aria-label-en="Next skill category">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="utf-skills-dots" id="skillsDots" role="tablist" aria-label="技能分组切换" data-i18n-aria-label-zh="技能分组切换" data-i18n-aria-label-en="Skill category indicators"></div>
+      </div>
+    </section>
+    <!-- Skills End -->
+
+    <!-- ================= Timeline ================= -->
+    <section id="timeline" class="section bg-light">
+      <div class="container">
+        <!-- Heading -->
+        <div class="position-relative d-flex text-center mb-5 utf-section-heading">
+          <span class="text-24 text-light opacity-4 text-uppercase font-weight-800 w-100 mb-0 utf-heading-watermark" aria-hidden="true" data-i18n-zh="Experience" data-i18n-en="经历">Experience</span>
+          <h2 class="text-9 text-dark font-weight-600 position-absolute w-100 align-self-center line-height-4 mb-0"><span data-i18n-zh="经历与教育" data-i18n-en="Experience &amp; Education">经历与教育</span><span class="heading-separator-line border-bottom border-3 border-primary d-block mx-auto"></span></h2>
+        </div>
+        <!-- Heading End -->
+
+        <div class="utf-timeline" id="timelineItems">
+          <!-- 由 static/js/resume.js 渲染 -->
+        </div>
+      </div>
+    </section>
+    <!-- Timeline End -->
+
+    <!-- ================= Projects ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <!-- Heading -->
+        <div class="position-relative d-flex text-center mb-5 utf-section-heading">
+          <span class="text-24 text-light opacity-4 text-uppercase font-weight-800 w-100 mb-0 utf-heading-watermark" aria-hidden="true" data-i18n-zh="Projects" data-i18n-en="项目">Projects</span>
+          <h2 class="text-9 text-dark font-weight-600 position-absolute w-100 align-self-center line-height-4 mb-0"><span data-i18n-zh="项目" data-i18n-en="Projects">项目</span><span class="heading-separator-line border-bottom border-3 border-primary d-block mx-auto"></span></h2>
+        </div>
+        <!-- Heading End -->
+
+        <!-- 项目分类筛选 -->
+        <div class="utf-project-filters" id="projectFilters" role="tablist" aria-label="项目分类筛选" data-i18n-aria-label-zh="项目分类筛选" data-i18n-aria-label-en="Project category filter">
+          <!-- 由 static/js/resume.js 渲染 -->
+        </div>
+
+        <div class="row" id="projectsGrid">
+          <!-- 由 static/js/resume.js 渲染 -->
+        </div>
+      </div>
+    </section>
+    <!-- Projects End -->
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="section bg-light">
+      <div class="container">
+        <!-- Heading -->
+        <div class="position-relative d-flex text-center mb-5 utf-section-heading">
+          <span class="text-24 text-light opacity-4 text-uppercase font-weight-800 w-100 mb-0 utf-heading-watermark" aria-hidden="true" data-i18n-zh="Contact" data-i18n-en="联系">Contact</span>
+          <h2 class="text-9 text-dark font-weight-600 position-absolute w-100 align-self-center line-height-4 mb-0"><span data-i18n-zh="联系我" data-i18n-en="Contact">联系我</span><span class="heading-separator-line border-bottom border-3 border-primary d-block mx-auto"></span></h2>
+        </div>
+        <!-- Heading End -->
+
+        <div class="utf-contact-box text-center">
+          <p class="text-4 text-dark mb-4" data-i18n-zh="无论是 FPGA 与集成电路技术探讨、有趣的开源点子，还是合作交流，都很欢迎随时来信聊聊。" data-i18n-en="Whether it&#39;s FPGA &amp; IC discussions, interesting open-source ideas, or collaboration opportunities — feel free to drop me a line.">无论是 FPGA 与集成电路技术探讨、有趣的开源点子，还是合作交流，都很欢迎随时来信聊聊。</p>
+          <div class="utf-contact-email-row">
+            <a href="mailto:jerrylitt2022@outlook.com" class="utf-contact-email" id="contactEmail">
+              <span class="utf-contact-label" data-i18n-zh="邮箱" data-i18n-en="Email">邮箱</span>
+              <span id="emailValue">jerrylitt2022@outlook.com</span>
+            </a>
+            <button type="button" class="utf-copy-btn" id="copyEmailBtn" aria-label="复制邮箱" title="复制邮箱">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+          <div class="utf-social-row" id="socialLinks">
+            <!-- 由 static/js/resume.js 渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact End -->
+
+  </div>
+  <!-- Content End -->
+
+  <!-- Footer -->
+  <footer id="footer" class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <p class="mb-0"><span data-i18n-zh="版权所有" data-i18n-en="Copyright">版权所有</span> &copy; <span id="currentYear">2026</span>. <span id="footerName">Jerry Li</span> <span data-i18n-zh="保留所有权利。" data-i18n-en="All rights reserved.">保留所有权利。</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+</div>
+<!-- Main Wrapper End -->
+
+<!-- Back to Top -->
+<a id="back-to-top" class="rounded" href="#home" aria-label="返回顶部" data-i18n-aria-label-zh="返回顶部" data-i18n-aria-label-en="Back to top"><i class="fa fa-chevron-up"></i></a>
+
+<!-- Toast -->
+<div class="utf-toast" id="toast" role="alert" aria-live="polite">
+  <span id="toastMessage"></span>
+</div>
+
+<!-- JavaScript（仅保留本页实际使用的库，移除未使用的重型脚本） -->
+<script src="static/js/jquery.min.js"></script>
+<script src="static/js/bootstrap.bundle.min.js"></script>
+<script src="static/js/jquery.easing.min.js"></script>
+<script src="static/js/parallaxie.min.js"></script>
+<script src="static/js/typed.min.js"></script>
+<!-- 内容配置与渲染：改 static/js/config.js 即可更新全站 -->
+<script src="static/js/config.js"></script>
+<script src="static/js/resume.js"></script>
+<script src="static/js/custom-jquery.js"></script>
+
+</body>
+</html>

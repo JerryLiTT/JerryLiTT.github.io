@@ -1,0 +1,863 @@
+/* ============================================================
+   resume.css —— 为 timeline-resume 的内容结构补齐样式
+   配色 / 字体 / 圆角 / 阴影全部沿用 jerryli (jade.css + stylesheet.css)
+   主色 #00A86B，字体 Rubik，正文 #4c4d4d
+   ============================================================ */
+
+/* ---------- 防止整页横向溢出 ---------- */
+html, body {
+    overflow-x: hidden;
+}
+
+/* ---------- TODO 徽章 ---------- */
+.todo-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    margin-right: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 18px;
+    color: #8a6100;
+    background-color: #ffe9a8;
+    border: 1px solid #f0c94a;
+    border-radius: 3px;
+    vertical-align: 1px;
+}
+
+/* ---------- Hero 文字 ---------- */
+.utf-hero-role {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #ffffff;
+    opacity: 0.92;
+}
+.utf-hero-location {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+.utf-hero-summary {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+}
+.utf-hero-buttons .btn {
+    min-width: 150px;
+}
+
+/* ---------- 技能：左右按钮循环轮播 ---------- */
+.utf-skills-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.utf-skills-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px 2px 22px;
+}
+.utf-skills-track {
+    display: flex;
+    align-items: stretch;
+    will-change: transform;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.utf-skills-track.is-instant {
+    transition: none !important;
+}
+.utf-skill-category {
+    flex: 0 0 auto;
+    width: 310px;
+    margin-right: 20px;
+    padding: 26px 24px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.utf-skill-category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 168, 107, 0.16);
+}
+.utf-skill-category-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #1e2328;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #00A86B;
+}
+.utf-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.utf-skill-tag {
+    display: inline-block;
+    padding: 6px 13px;
+    font-size: 0.86rem;
+    color: #4c4d4d;
+    background-color: #f4f6f5;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+.utf-skill-tag:hover {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+}
+.utf-skills-nav {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    color: #1e2328;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+.utf-skills-nav:hover {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 168, 107, 0.28);
+}
+.utf-skills-nav:active {
+    transform: scale(0.95);
+}
+.utf-skills-nav:focus-visible {
+    outline: 2px solid #00A86B;
+    outline-offset: 2px;
+}
+.utf-skills-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+.utf-skills-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: width 0.22s ease, background-color 0.22s ease;
+}
+.utf-skills-dot:hover {
+    background-color: rgba(0, 168, 107, 0.55);
+}
+.utf-skills-dot.is-active {
+    width: 24px;
+    background-color: #00A86B;
+}
+.utf-skills-dot:focus-visible {
+    outline: 2px solid #00A86B;
+    outline-offset: 2px;
+}
+@media (max-width: 767px) {
+    .utf-skills-carousel {
+        gap: 8px;
+    }
+    .utf-skills-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ---------- 语言切换 ---------- */
+.utf-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    /* 导航是 navbar-text-light（透明时压在深色 Hero 上，吸顶后是 #111），所以固定用浅色 */
+    color: rgba(250, 250, 250, 0.9);
+    border: 1px solid rgba(250, 250, 250, 0.4);
+    border-radius: 20px;
+}
+.utf-lang-btn {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: all 0.2s ease;
+}
+.utf-lang-btn:hover {
+    opacity: 1;
+}
+.utf-lang-btn.is-active {
+    color: #ffffff;
+    background-color: #00A86B;
+    opacity: 1;
+}
+/* 桌面端：导航栏改成一行 flex，语言切换放在最右侧 */
+@media (min-width: 992px) {
+    .navbar-accordion {
+        display: flex;
+        align-items: center;
+    }
+    .navbar-accordion .navbar-collapse {
+        flex: 1 1 auto;
+    }
+    .utf-lang-switch--desktop {
+        margin-left: 18px;
+        flex: 0 0 auto;
+    }
+}
+/* 窄屏：桌面端那一份隐藏，改用菜单里的那一份 */
+@media (max-width: 991px) {
+    .utf-lang-switch--desktop {
+        display: none;
+    }
+    .primary-menu ul.navbar-nav > li.utf-lang-item {
+        display: block;
+        margin-top: 12px;
+        height: auto;
+    }
+    .utf-lang-item .utf-lang-switch {
+        display: inline-flex;
+    }
+}
+/* 桌面端隐藏菜单里的那一份（选择器要比模板的 .primary-menu ul.navbar-nav > li 更具体） */
+@media (min-width: 992px) {
+    .primary-menu ul.navbar-nav > li.utf-lang-item {
+        display: none;
+    }
+}
+
+/* ---------- 时间轴 ---------- */
+.utf-timeline {
+    position: relative;
+    padding: 10px 0 6px;
+}
+.utf-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, rgba(0, 168, 107, 0.15), rgba(0, 168, 107, 0.55), rgba(0, 168, 107, 0.15));
+}
+.utf-timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 0 44px 36px;
+}
+.utf-timeline-item:nth-child(odd) {
+    left: 0;
+}
+.utf-timeline-item:nth-child(even) {
+    left: 50%;
+}
+.utf-timeline-marker {
+    position: absolute;
+    top: 6px;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #00A86B;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 168, 107, 0.35);
+    z-index: 2;
+}
+.utf-timeline-item:nth-child(odd) .utf-timeline-marker { right: -21px; }
+.utf-timeline-item:nth-child(even) .utf-timeline-marker { left: -21px; }
+.utf-timeline-item.is-education .utf-timeline-marker {
+    background-color: #1e2328;
+    box-shadow: 0 4px 14px rgba(30, 35, 40, 0.3);
+}
+.utf-timeline-card {
+    padding: 24px 26px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.utf-timeline-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 168, 107, 0.14);
+}
+.utf-timeline-type {
+    display: inline-block;
+    padding: 3px 11px;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #00A86B;
+    background-color: rgba(0, 168, 107, 0.1);
+    border-radius: 3px;
+}
+.utf-timeline-item.is-education .utf-timeline-type {
+    color: #1e2328;
+    background-color: rgba(30, 35, 40, 0.08);
+}
+.utf-timeline-title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #1e2328;
+    margin-bottom: 6px;
+}
+.utf-timeline-org {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #00A86B;
+    margin-bottom: 8px;
+}
+.utf-timeline-date,
+.utf-timeline-location {
+    font-size: 0.85rem;
+    color: #8b8c8c;
+    margin-bottom: 4px;
+}
+.utf-timeline-desc {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #4c4d4d;
+}
+.utf-timeline-desc li {
+    margin-bottom: 5px;
+}
+.utf-timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+.utf-timeline-tag {
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    color: #4c4d4d;
+    background-color: #f4f6f5;
+    border-radius: 3px;
+}
+
+/* ---------- 项目卡片 ---------- */
+.utf-project-col {
+    margin-bottom: 30px;
+}
+.utf-project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px 26px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-top: 3px solid #00A86B;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.utf-project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 168, 107, 0.16);
+}
+.utf-project-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e2328;
+    margin-bottom: 12px;
+}
+.utf-project-desc {
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: #4c4d4d;
+    margin-bottom: 16px;
+}
+.utf-project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+.utf-project-tech-tag {
+    padding: 4px 11px;
+    font-size: 0.8rem;
+    color: #00A86B;
+    background-color: rgba(0, 168, 107, 0.1);
+    border-radius: 3px;
+}
+.utf-project-links {
+    margin-top: auto;
+}
+
+/* ---------- 联系方式 ---------- */
+.utf-contact-box {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 36px 32px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+.utf-contact-email {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1e2328;
+    text-decoration: none;
+}
+.utf-contact-email:hover {
+    color: #00A86B;
+}
+.utf-contact-label {
+    color: #8b8c8c;
+    font-weight: 400;
+}
+.utf-copy-btn {
+    padding: 5px 9px;
+    color: #4c4d4d;
+    background-color: #f4f6f5;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.utf-copy-btn:hover {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+}
+.utf-social-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+.utf-social-row .utf-social-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    font-size: 1.15rem;
+    color: #4c4d4d;
+    background-color: #f4f6f5;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.utf-social-row .utf-social-icons:hover {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+    transform: translateY(-2px);
+}
+
+/* ---------- Toast ---------- */
+.utf-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translate(-50%, 20px);
+    z-index: 99999;
+    padding: 12px 24px;
+    font-size: 0.92rem;
+    color: #ffffff;
+    background-color: #1e2328;
+    border-left: 4px solid #00A86B;
+    border-radius: 4px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.28s ease;
+}
+.utf-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 991px) {
+    .utf-timeline::before { left: 21px; }
+    .utf-timeline-item,
+    .utf-timeline-item:nth-child(odd),
+    .utf-timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 30px 66px;
+    }
+    .utf-timeline-item:nth-child(odd) .utf-timeline-marker,
+    .utf-timeline-item:nth-child(even) .utf-timeline-marker {
+        left: 0;
+        right: auto;
+    }
+}
+@media (max-width: 575px) {
+    .utf-contact-box { padding: 28px 20px; }
+    .utf-timeline-card { padding: 20px 18px; }
+    .utf-project-card { padding: 22px 20px; }
+
+    /* 移动端避免长邮箱 / 长文本撑破容器 */
+    .utf-hero-summary,
+    .utf-hero-role,
+    .utf-timeline-org,
+    .utf-timeline-title,
+    .utf-project-desc {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .utf-contact-email {
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+    .utf-contact-email #emailValue {
+        overflow-wrap: anywhere;
+        word-break: break-all;
+    }
+    .utf-timeline-desc {
+        padding-left: 16px;
+    }
+    .utf-timeline-card,
+    .utf-project-card,
+    .utf-contact-box {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ---------- 项目卡片：最近更新 ---------- */
+.utf-project-updated {
+    font-size: 0.8rem;
+    color: #8b8c8c;
+    margin-bottom: 10px;
+}
+
+/* ---------- 「更多项目」卡片（整张可点） ---------- */
+.utf-project-card--more {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+}
+.utf-project-card--more:hover {
+    color: inherit;
+}
+.utf-project-more-icon {
+    display: inline-block;
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    color: #00A86B;
+    background-color: rgba(0, 168, 107, 0.1);
+    border-radius: 50%;
+    transition: all 0.25s ease;
+}
+.utf-project-card--more:hover .utf-project-more-icon {
+    color: #ffffff;
+    background-color: #00A86B;
+}
+.utf-project-more-link {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #00A86B;
+}
+
+/* ============================================================
+   以下为体验与视觉优化增量样式
+   ============================================================ */
+
+/* ---------- 字体回退（中英文混排更清晰） ---------- */
+body {
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* ---------- 品牌 Logo（替代原 ANOMA 模板图） ---------- */
+.utf-brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    text-decoration: none !important;
+    color: #ffffff !important;
+}
+.utf-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #00A86B 0%, #19c486 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(0, 168, 107, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.utf-brand-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+}
+.utf-brand:hover .utf-brand-mark {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 168, 107, 0.45);
+}
+
+/* ---------- 导航吸顶毛玻璃效果 ---------- */
+.primary-menu.sticky-on.navbar-text-light.bg-transparent {
+    background-color: rgba(17, 21, 24, 0.88) !important;
+    -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* ---------- 导航链接聚焦可见性 ---------- */
+.primary-menu .nav-link:focus-visible,
+.utf-lang-btn:focus-visible,
+.utf-filter-btn:focus-visible,
+.utf-copy-btn:focus-visible,
+.utf-social-icons:focus-visible,
+.btn:focus-visible,
+#back-to-top:focus-visible {
+    outline: 2px solid #00A86B;
+    outline-offset: 2px;
+}
+
+/* ---------- Hero 排版与打字机防抖 ---------- */
+.utf-hero-heading {
+    min-height: 1.4em;
+    line-height: 1.25;
+}
+.utf-hero-content span.typed {
+    background: rgba(0, 168, 107, 0.16);
+    border: 1px solid rgba(0, 168, 107, 0.35);
+    padding: 3px 18px;
+    border-radius: 12px;
+    color: #36e2a1;
+}
+.utf-hero-content span.typed-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: #36e2a1;
+    font-weight: 400;
+}
+.utf-hero-buttons .btn-outline-primary {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+}
+.utf-hero-buttons .btn-outline-primary:hover {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+}
+
+/* ---------- 区块水印标题：防止窄屏撑宽 ---------- */
+.utf-section-heading {
+    overflow: hidden;
+    user-select: none;
+}
+.utf-heading-watermark {
+    display: block;
+    line-height: 1.15;
+    pointer-events: none;
+}
+.heading-separator-line {
+    width: 68px;
+    margin-top: 10px;
+}
+
+/* ---------- 项目分类筛选栏 ---------- */
+.utf-project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+.utf-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #4c4d4d;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.utf-filter-btn:hover {
+    color: #00A86B;
+    border-color: #00A86B;
+    transform: translateY(-1px);
+}
+.utf-filter-btn.is-active {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+    box-shadow: 0 4px 12px rgba(0, 168, 107, 0.28);
+}
+.utf-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #00A86B;
+    background-color: rgba(0, 168, 107, 0.1);
+    border-radius: 10px;
+}
+.utf-filter-btn.is-active .utf-filter-count {
+    color: #00A86B;
+    background-color: #ffffff;
+}
+
+/* ---------- 项目卡片元信息行 ---------- */
+.utf-project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.utf-project-cat {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #00A86B;
+    background-color: rgba(0, 168, 107, 0.1);
+    border-radius: 12px;
+}
+.utf-project-meta .utf-project-updated {
+    margin-bottom: 0;
+}
+
+/* ---------- 联系方式：分离 <a> 和 <button> ---------- */
+.utf-contact-email-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+    padding: 10px 18px;
+    background-color: #f8faf9;
+    border: 1px solid rgba(0, 168, 107, 0.18);
+    border-radius: 10px;
+}
+.utf-copy-btn.is-copied {
+    color: #ffffff;
+    background-color: #00A86B;
+    border-color: #00A86B;
+}
+
+/* ---------- 移动端按钮与间距适配 ---------- */
+@media (max-width: 575px) {
+    .utf-hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .utf-hero-buttons .btn {
+        width: 100%;
+        max-width: 240px;
+        margin: 0 !important;
+    }
+    .utf-contact-email-row {
+        padding: 10px 12px;
+    }
+}
+
+/* ---------- 修复：隐藏 Typed.js 数据源容器，防止四行文案泄露 ---------- */
+.typed-strings {
+    display: none !important;
+}
+
+/* ---------- 修复：Hero 在超高视口与窄屏下的尺寸与防溢出 ---------- */
+#home .utf-hero-content.fullscreen {
+    min-height: 100vh !important;
+    max-height: 1080px;
+}
+#home .utf-hero-content .container,
+#home .utf-hero-content .row,
+#home .utf-hero-content .col-12 {
+    max-width: 100%;
+}
+.utf-hero-content span.typed {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* ---------- 修复：移动端导航与整页宽度防溢出 ---------- */
+html, body, #main-wrapper, #content {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+#header .primary-menu .container-fluid {
+    flex-wrap: nowrap;
+}
+@media (max-width: 991px) {
+    #header .primary-menu .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    #header .primary-menu .col-auto {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+    #header .primary-menu .navbar-toggler {
+        margin: 12px 4px;
+    }
+    .utf-hero-heading {
+        font-size: 2.1rem !important;
+    }
+    .utf-hero-content span.typed {
+        padding: 3px 12px;
+    }
+}
